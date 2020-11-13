@@ -1,13 +1,14 @@
-Bluetooth packet analysis
+I had bought a Govee H5074 temperature sensor, which transmits its information via bluetooth to a mobile app. I had no interest in the app and wanted to see if I could sniff the packets to use them with MQTT and InfluxDB. 
 
 ### Scanning some packets ###
-Open first terminal window and run hcidump into a file:
-    *sudo hcidump -x -R > packets.txt*
-    
-Open second termina window and run lescan:
-    *sudo hcitool lescan *
 
-After a few minutes stop both processes. Now analyze the packets.txt file:
+We first need to see what data the sensor transmits. So let's open a terminal window and run hcidump into a file:
+`sudo hcidump -x -R > packets.txt*`
+    
+Then open a second terminal window and run lescan:
+`sudo hcitool lescan`
+
+After a few minutes we can stop both processes. Here's the resulting packets.txt file:
 
 ```
 > 04 3E 29 02 01 00 00 AF 7C F1 58 60 E3 1D 02 01 06 07 03 0A 
@@ -35,10 +36,8 @@ After a few minutes stop both processes. Now analyze the packets.txt file:
 
 ### Analyzing the packets ###
 
-
 ***BT Core Specification, Volume 4 (HCI), Part A, Section 2.***
  
-
 According to the specification, the HCI packet indicator shall be sent immediately before the HCI packet. We are looking for HCI event packets, which are preceeded by 0x04. 
 
 So we have our first octet:
@@ -188,16 +187,6 @@ Playing around with these numbers (FB00, 08FB, FB00, FB08, etc), the following l
 
 0x0264 = 612 doesn't make sense, but 0x64 is decimal 100, which could be the battery percentage.
 
-
-## HCI Configuration Parameters
-
-### BT Core Specification, Volume 4 (HCI), Part E, Section 6.
-### 
-```
-scan enable = 0x01  (inquiry scan enabled)
-inquiry scan interval = 18 (the lowest allowed interval, 11.25ms (.625 * 18))
-inquiry scan windows = 18 (11.25ms)
-```
 
 
 
