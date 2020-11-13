@@ -4,7 +4,7 @@ I had bought a Govee H5074 temperature sensor, which transmits its information v
 
 First things first, we need the following packages:
 
-`sudo apt-get install bluez-hcidump`
+`sudo apt-get install bluez-hcidump
 `sudo apt-get install libbluetooth-dev`
 
 ### Scanning some packets ###
