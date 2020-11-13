@@ -1,4 +1,5 @@
-![Govee ](s3://w1gx/govee-ble/govee.jpg)
+![GoveeSensor ](https://w1gx.s3.amazonaws.com/govee-ble/govee.jpg)
+
 I had bought a Govee H5074 temperature sensor, which transmits its information via bluetooth to a mobile app. I had no interest in the app and wanted to see if I could sniff the packets to use them with MQTT and InfluxDB. 
 
 ### Required packages ###
