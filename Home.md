@@ -1,8 +1,15 @@
 I had bought a Govee H5074 temperature sensor, which transmits its information via bluetooth to a mobile app. I had no interest in the app and wanted to see if I could sniff the packets to use them with MQTT and InfluxDB. 
 
+### Required packages ###
+
+First things first, we need the following packages:
+
+`sudo apt-get install bluez-hcidump`
+`sudo apt-get install libbluetooth-dev`
+
 ### Scanning some packets ###
 
-We first need to see what data the sensor transmits. So let's open a terminal window and run hcidump into a file:
+Now we need to see what data the sensor transmits. So let's open a terminal window and run hcidump into a file:
 `sudo hcidump -x -R > packets.txt*`
     
 Then open a second terminal window and run lescan:
