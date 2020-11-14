@@ -10,7 +10,7 @@ First things first, we need the following packages:
 
 `sudo apt-get install libbluetooth-dev`
 
-### Scanning some packets ###
+### Sniffing some packets ###
 
 Now we need to see what data the sensor transmits. So let's open a terminal window and run hcidump into a file:
 `sudo hcidump -x -R > packets.txt*`
